@@ -1,8 +1,8 @@
-# PR Doc Guard — PR 文档完整性检查（本地原型 · 未上线）
+# PR Doc Guard — PR 文档完整性检查（公开仓库 · 本地原型）
 
 零第三方依赖的 Node.js 原型：读取**本地 JSON fixture**（模拟 PR 的 changed files 与文档现状），输出结构化检查结果和可直接粘贴到 PR 的 Markdown 评论。**不访问网络、不调用 GitHub API、不需要 `gh`、不需要账号、不产生费用。**
 
-> 状态：可发布质量的**本地打磨版**，但未推送到任何仓库、未打 tag、未上架 Marketplace。生产化缺口见 [`QUALITY-REVIEW.md`](./QUALITY-REVIEW.md)。
+> 状态：可发布质量的**本地打磨版**，代码已推送到公开仓库 `One-h/pr-doc-guard` 的 `main`；`v1` tag 仍指向推送前的旧提交，Marketplace 未上架。生产化缺口见 [`QUALITY-REVIEW.md`](./QUALITY-REVIEW.md)。
 
 ## 规则与严重级别
 
@@ -134,9 +134,9 @@ exit=1
 
 样例 [`fixtures/api-shape.json`](./fixtures/api-shape.json) 完全是手工编造的假数据（含 `_comment` 说明）。本地测试验证：转换产物可被 `index.js` 直接消费，原有三条规则仍全部输出 error。将来接真实 API 时需在此适配层加入鉴权、分页、限流重试与缓存；本阶段**没有做**。
 
-## GitHub Actions 示例（本次未推送）
+## GitHub Actions 示例（占位引用，非真实 CI 运行）
 
-[`.github/workflows/example.yml`](./.github/workflows/example.yml) 展示 `uses: '<owner>/pr-doc-guard@v1'`（占位）、最小权限 `contents: read`、输入与产物上传。它只是示例文件，未推送到任何仓库；本原型不会自动发布 PR 评论。
+[`.github/workflows/example.yml`](./.github/workflows/example.yml) 展示 `uses: '<owner>/pr-doc-guard@v1'`（占位）、最小权限 `contents: read`、输入与产物上传。它只是示例文件，已随仓库推送，但 owner 仍是占位且 `v1` 指向旧提交，不能当作真实 CI 配置；本原型不会自动发布 PR 评论。
 
 ## 约束与限制
 

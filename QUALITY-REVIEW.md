@@ -1,6 +1,6 @@
 # QUALITY-REVIEW — PR Doc Guard 生产化缺口自查
 
-日期：2026-11-28。范围：本目录内的本地原型。状态：**未上线、未推送、未建仓库、未创建账号、未联网、未产生收入**。
+日期：2026-11-28。范围：本目录内的本地原型。状态：**代码已推送到公开仓库 `One-h/pr-doc-guard` 的 `main`；作为产品仍未上线，Marketplace 未上架，未产生收入**。
 本文件按 P0（任何公开发布前必须解决）/ P1（首个公开迭代）/ P2（后续优化）排序，逐项写清「现状 / 风险 / 建议 / 是否已解决」。
 「已解决」只指**本地原型范围内**已经完成并经过本地测试；不等同于生产可用。
 
@@ -8,7 +8,7 @@
 
 ### 1. 鉴权与权限
 
-- **现状**：程序只读本地 JSON fixture，不调用 GitHub API，不存在 token、OAuth、webhook secret 的处理代码。`action.yml` 使用 `node20`；`example.yml` 示例声明 `permissions: contents: read`，且用占位 `<owner>/pr-doc-guard@v1`。本阶段没有安装、没有授权、没有账号。
+- **现状**：程序只读本地 JSON fixture，不调用 GitHub API，不存在 token、OAuth、webhook secret 的处理代码。`action.yml` 使用 `node20`；`example.yml` 示例声明 `permissions: contents: read`，且用占位 `<owner>/pr-doc-guard@v1`。公开仓库已推送，但没有 Action 安装/授权流程，代码也不处理账号。
 - **风险**：将来接真实 API / 做成 Marketplace App 时，需要 PR 内容读取权限、webhook 签名校验、最小权限令牌与密钥轮换。当前代码没有任何相关实现或测试；若误用高权限 token 或泄露密钥会造成数据暴露。占位工作流若被直接复制并改成真实 owner，实际所需权限仍需重新核实。
 - **建议**：为 Action 模式明确最小权限清单（`contents: read`，如需写评论再单独申请 `pull-requests: write`）；为 App 模式加入 webhook HMAC 校验、短期令牌、密钥轮换、按安装维度隔离的授权；补充「无权限/过期令牌」的失败信息测试用例。
 - **是否已解决**：**部分解决（仅本地）**。本地无鉴权面故无泄露面，示例声明了最小权限；真实鉴权与权限流程**未解决**。
@@ -22,7 +22,7 @@
 
 ### 3. 合规（隐私、数据留存、许可、Marketplace 条款）
 
-- **现状**：新增 MIT `LICENSE`，版权写的是占位所有者「PR Doc Guard contributors」，未使用他人真实身份。程序本地运行，不上传 PR 内容、不写评论、不收集遥测，因此当前没有数据留存。`.github/workflows/example.yml` 明确标注示例、未推送。
+- **现状**：新增 MIT `LICENSE`，版权写的是占位所有者「PR Doc Guard contributors」，未使用他人真实身份。程序本地运行，不上传 PR 内容、不写评论、不收集遥测，因此当前没有数据留存。`.github/workflows/example.yml` 明确标注为示例；文件已随公开仓库推送，owner 引用仍为占位。
 - **风险**：从本地 Action 转为 Marketplace App 后，会处理 PR diff 与文档全文（可能含私有仓库源码与密钥误提交内容）；尚无隐私政策、数据处理说明、留存期限、删除流程与传输/静态加密说明。Marketplace 上架条款、免费/付费 SKU 的规则、Action 与 App 的发布流程均未核实。占位 MIT 许可需在确定真实所有者后复核。
 - **建议**：发布前由所有者确认许可证归属与第三方素材来源；编写隐私政策与数据留存/删除策略（本地模式明确保留 0 天）；核对 GitHub Marketplace 条款与 listing 要求；私有仓库数据默认不留存，若未来留存需取得明示同意并提供导出/删除入口。
 - **是否已解决**：**部分解决（仅许可文件与本地零留存）**。隐私政策、留存流程与 Marketplace 条款合规**未解决**。
@@ -32,13 +32,13 @@
 - **现状**：`COMMERCIALIZATION.md` 仅为假设（免费/Pro/Team/Enterprise 定价与配额），明确标注未验证、无收入。代码中没有计费接口、额度计数、订阅状态或付费功能开关。
 - **风险**：若直接上架付费 SKU，会缺少额度计量、超额处理、订阅校验、退款/试用逻辑；按 PR 次数计费时重复运行与 fork PR 可能被绕过；虚假的额度承诺会引发结算争议。
 - **建议**：先以免费 Action 验证误报率与使用频次；接入 Marketplace 计费前定义可审计的计量口径（按安装 ID + PR 唯一 ID 去重）、超额降级策略与对账日志；所有价格需以真实 listing 为准，并在 README 中区分「设想」与「已生效」。
-- **是否已解决**：**未解决**（且本阶段明确不花钱、不建账号）。
+- **是否已解决**：**未解决**（且没有计费接口与付费账号）。
 
 ### 5. CI 兼容与版本管理
 
-- **现状**：`action.yml` 声明 `node20` 与 5 个输入/输出；本地测试验证了 `GITHUB_OUTPUT` 写入 `status/findings/errors/warnings/comment-path`。示例工作流使用 `actions/checkout@v4`、`actions/upload-artifact@v4` 和占位 `<owner>/pr-doc-guard@v1`，并在注释中声明本次未推送。没有 tag、release、CHANGELOG 发布条目或真实GitHub Actions 运行记录。
-- **风险**：`node20` 与本地验证用的 Node v26.13.0 不完全一致；未验证 fork PR、`pull_request_target`、浅克隆、合并队列、私有仓库检出等场景。无语义化版本/tag 意味着消费者无法稳定固定版本；无发布公告与回滚流程。
-- **建议**：在真实仓库里用 `v1` tag 与 SHA 固定两种引用分别跑通示例；将本地测试矩阵覆盖到 Node 20；定义 semver 与破坏性变更策略，规则变更同步写入 `CHANGELOG.md`；补充 fork PR 只读权限与不泄露 fixture 内容的验证。
+- **现状**：`action.yml` 声明 `node20` 与 5 个输入/输出；本地测试验证了 `GITHUB_OUTPUT` 写入 `status/findings/errors/warnings/comment-path`。示例工作流使用 `actions/checkout@v4`、`actions/upload-artifact@v4` 和占位 `<owner>/pr-doc-guard@v1`，并在注释中声明只作示例、不作为真实 CI 运行。仓库已有 annotated `v1` tag，但它指向推送前的旧提交，不指向当前 `main`；没有 release、CHANGELOG 发布条目或真实 GitHub Actions 运行记录。
+- **风险**：`node20` 与本地验证用的 Node v26.13.0 不完全一致；未验证 fork PR、`pull_request_target`、浅克隆、合并队列、私有仓库检出等场景。现有 `v1` tag 指向旧提交，消费者仍无法用它稳定固定当前 `main` 的版本；无发布公告与回滚流程。
+- **建议**：在该公开仓库用固定 commit SHA 跑通示例，并在有指向当前版本的 tag 后再验证 tag 引用；将本地测试矩阵覆盖到 Node 20；定义 semver 与破坏性变更策略，规则变更同步写入 `CHANGELOG.md`；补充 fork PR 只读权限与不泄露 fixture 内容的验证。
 - **是否已解决**：**部分解决（元数据与本地输出验证）**。真实 CI 兼容性与版本发布**未解决**。
 
 ## P1 — 首个公开迭代应解决

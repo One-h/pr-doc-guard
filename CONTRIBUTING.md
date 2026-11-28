@@ -52,4 +52,4 @@ node tests/run-tests.js
 2. 不引入第三方依赖，不新增网络/Actions API/gh 调用。
 3. 更新 README / action.yml（输入、输出、退出码语义）与必要时更新 REPORT.md / QUALITY-REVIEW.md。
 4. 不修改 `SOUL.md`、`AGENTS.md`、`CLAUDE.md`。
-5. 本阶段不推送、不打 tag、不创建仓库或账号、不联网、不付费。
+5. 不移动或重建 `v1` tag、不上架 Marketplace、不新增账号或付费服务；推送由仓库所有者决定。

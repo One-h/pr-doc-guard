@@ -1,7 +1,7 @@
-# PR Doc Guard —— CI 集成示例（本地原型；未推送、未发布）
+# PR Doc Guard —— CI 集成示例（本地原型；已随公开仓库推送，非真实 CI 运行）
 #
-# 本文件调用仓库根目录的本地 Action（uses: ./）。发布后可替换为
-# <owner>/pr-doc-guard@v1，生产环境建议固定到 commit SHA（见 docs/PERMISSIONS.md）。
+# 本文件调用仓库根目录的本地 Action（uses: ./）。如需引用已发布版本，应替换为
+# 指向当前版本的引用（现有 v1 tag 指向旧提交），生产环境建议固定到 commit SHA（见 docs/PERMISSIONS.md）。
 # 当前 Action 只读本地 fixture：不联网、不调用 GitHub API、不自动发评论。
 # 权限说明见 docs/PERMISSIONS.md；本示例默认完全只读。
 name: PR Doc Guard

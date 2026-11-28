@@ -1,7 +1,7 @@
 # 本地验证报告 — PR Doc Guard（打磨版）
 
 日期：2026-11-28。工作目录：`./pr-doc-guard`。
-全程只使用本地 `node` 与本地文件；**未联网、未运行 `gh` / `git push` / `git remote`、未安装依赖、未创建账号或仓库、未付费**。所有输出为实际运行所得，完整日志见 [`out/verification-log.txt`](./out/verification-log.txt)，完整测试输出见 [`out/test-output.txt`](./out/test-output.txt)。
+以下记录的是当时的本地验证阶段：只使用本地 `node` 与本地文件，未联网、未运行 `gh` / `git push` / `git remote`、未安装依赖、未创建账号或仓库、未付费；此后仓库已公开推送。所有输出为当时实际运行所得，完整日志见 [`out/verification-log.txt`](./out/verification-log.txt)，完整测试输出见 [`out/test-output.txt`](./out/test-output.txt)。
 
 ## 1. 语法检查
 
@@ -156,4 +156,4 @@ exit=0
 
 ## 7. 结论与边界
 
-本地原型已具备 warning、`any`/四种 fail-on、假 API 适配层、许可、示例工作流、贡献指南与诚实的 P0/P1/P2 自查，全部测试通过。仍**未上线**：鉴权、误报率评估、AST/多语言、缓存/重试、计费与合规等缺口逐项列在 `QUALITY-REVIEW.md`；`example.yml` 中是占位 owner，本次未推送、未发 tag、未上架、未产生收入。
+本地原型已具备 warning、`any`/四种 fail-on、假 API 适配层、许可、示例工作流、贡献指南与诚实的 P0/P1/P2 自查，全部测试通过。仍**未上线**：鉴权、误报率评估、AST/多语言、缓存/重试、计费与合规等缺口逐项列在 `QUALITY-REVIEW.md`；`example.yml` 中是占位 owner、仅作示例，仓库与文件已公开推送，`v1` tag 指向推送前的旧提交，Marketplace 未上架、未产生收入。
