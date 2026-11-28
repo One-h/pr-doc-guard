@@ -1,0 +1,100 @@
+# PR Doc Guard —— CI 集成示例（本地原型；未推送、未发布）
+#
+# 本文件调用仓库根目录的本地 Action（uses: ./）。发布后可替换为
+# <owner>/pr-doc-guard@v1，生产环境建议固定到 commit SHA（见 docs/PERMISSIONS.md）。
+# 当前 Action 只读本地 fixture：不联网、不调用 GitHub API、不自动发评论。
+# 权限说明见 docs/PERMISSIONS.md；本示例默认完全只读。
+name: PR Doc Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+# 顶层显式声明：整个 workflow 默认只有读取仓库内容的权限。
+# 唯一需要写权限的评论 job 在自己的 permissions 中单独提升 pull-requests: write。
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-doc-guard-${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  doc-check:
+    name: Doc check (read-only)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # 不把带写权限的 git 凭据留在工作区；本 job 只需读文件。
+          persist-credentials: false
+
+      # 占位步骤：当前只有假数据适配层。将来接真实 API 时替换此步骤，
+      # 不要把 PR 文本拼进 shell 命令，也不要把 secrets 传给该步骤。
+      - name: Build fixture from local fake API shape
+        run: |
+          node scripts/fixture-from-api-shape.js \
+            --input fixtures/api-shape.json \
+            --output out/pr-fixture.json
+
+      - name: Run PR Doc Guard
+        id: doc-guard
+        uses: ./
+        with:
+          fixture: ./out/pr-fixture.json
+          json-output: ./out/result.json
+          comment-output: ./out/comment.md
+          fail-on: error # error | warning | any | never
+
+      # check 失败时也要留下报告，供人工查看或供可选评论 job 使用。
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-doc-guard-report
+          path: |
+            out/result.json
+            out/comment.md
+          if-no-files-found: warn
+
+  # 可选评论：默认关闭。只有仓库变量 PR_DOC_GUARD_COMMENT=true 且 PR 来自
+  # 同一仓库（非 fork）时才运行；fork PR 一律不尝试写评论。
+  comment:
+    name: Post PR comment (opt-in)
+    needs: doc-check
+    if: >-
+      ${{
+        always() &&
+        vars.PR_DOC_GUARD_COMMENT == 'true' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        (needs.doc-check.result == 'success' || needs.doc-check.result == 'failure')
+      }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # 仅此 job 需要写权限：通过 Issues API 给 PR 发一条 Markdown 评论。
+      pull-requests: write
+    steps:
+      - name: Download report
+        uses: actions/download-artifact@v4
+        with:
+          name: pr-doc-guard-report
+          path: out
+
+      - name: Post comment via GitHub API
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('out/comment.md')) {
+              core.warning('out/comment.md missing; skip posting comment');
+              return;
+            }
+            const body = fs.readFileSync('out/comment.md', 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

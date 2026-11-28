@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "tool": "pr-doc-guard@1.0.0",
+  "pr": {
+    "number": 128,
+    "title": "Add export command and --format flag",
+    "base": "main",
+    "head": "feat/export"
+  },
+  "status": "pass",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "total": 0,
+    "rulesRun": 3
+  },
+  "checks": [
+    {
+      "id": "API_DOCS",
+      "title": "新增/修改的公开 API 必须在 API 文档中被提及，且文档随 PR 更新",
+      "status": "pass",
+      "checked": 1,
+      "findingCount": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "id": "README_EXAMPLES",
+      "title": "新增/修改的命令与参数必须出现在 README 示例中，且 README 随 PR 更新",
+      "status": "pass",
+      "checked": 2,
+      "findingCount": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "id": "CHANGELOG",
+      "title": "源码变更必须在 CHANGELOG 中记录本次 PR",
+      "status": "pass",
+      "checked": 2,
+      "findingCount": 0,
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "findings": [],
+  "comment": "<!-- pr-doc-guard v1.0 | generated from local JSON fixture; no GitHub API calls -->\n## 📚 PR 文档完整性检查\n\n结论：**通过 ✅** · 0 项待处理（0 error / 0 warning）· 规则 3/3 通过\n\n| 规则 | 结果 | error | warning |\n| --- | --- | --- | --- |\n| 新增/修改的公开 API 必须在 API 文档中被提及，且文档随 PR 更新 | ✅ | 0 | 0 |\n| 新增/修改的命令与参数必须出现在 README 示例中，且 README 随 PR 更新 | ✅ | 0 | 0 |\n| 源码变更必须在 CHANGELOG 中记录本次 PR | ✅ | 0 | 0 |\n\n本次 PR 的公开 API、README 示例与 CHANGELOG 均有对应文档证据，未发现缺失项。👍\n\n<details><summary>机器可读摘要</summary>\n\n```json\n{\n  \"pr\": {\n    \"number\": 128,\n    \"title\": \"Add export command and --format flag\",\n    \"base\": \"main\",\n    \"head\": \"feat/export\"\n  },\n  \"status\": \"pass\",\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 0,\n    \"total\": 0,\n    \"rulesRun\": 3\n  }\n}\n```\n\n</details>\n"
+}

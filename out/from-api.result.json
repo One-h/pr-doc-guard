@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "tool": "pr-doc-guard@1.0.0",
+  "pr": {
+    "number": 132,
+    "title": "Add redact flag",
+    "base": "main",
+    "head": "feat/redact"
+  },
+  "status": "fail",
+  "summary": {
+    "errors": 4,
+    "warnings": 0,
+    "total": 4,
+    "rulesRun": 3
+  },
+  "checks": [
+    {
+      "id": "API_DOCS",
+      "title": "新增/修改的公开 API 必须在 API 文档中被提及，且文档随 PR 更新",
+      "status": "fail",
+      "checked": 1,
+      "findingCount": 1,
+      "errors": 1,
+      "warnings": 0
+    },
+    {
+      "id": "README_EXAMPLES",
+      "title": "新增/修改的命令与参数必须出现在 README 示例中，且 README 随 PR 更新",
+      "status": "fail",
+      "checked": 2,
+      "findingCount": 2,
+      "errors": 2,
+      "warnings": 0
+    },
+    {
+      "id": "CHANGELOG",
+      "title": "源码变更必须在 CHANGELOG 中记录本次 PR",
+      "status": "fail",
+      "checked": 3,
+      "findingCount": 1,
+      "errors": 1,
+      "warnings": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "DOC-001",
+      "rule": "API_DOCS",
+      "severity": "error",
+      "message": "公开 API `redact` 于 src/api/client.js:4 新增/修改，但 API 文档证据不足",
+      "codeLocation": {
+        "path": "src/api/client.js",
+        "line": 4,
+        "snippet": "export function redact(payload) {"
+      },
+      "docLocation": {
+        "path": "docs/api.md",
+        "line": 2,
+        "reason": "未找到符号 redact"
+      },
+      "suggestion": "在 docs/api.md:2（小节 # API）补充 `redact` 的签名、参数、返回值与调用示例"
+    },
+    {
+      "id": "DOC-002",
+      "rule": "README_EXAMPLES",
+      "severity": "error",
+      "message": "命令/参数 `--redact` 在源码中新增，但 README 缺少对应示例",
+      "codeLocation": {
+        "path": "src/cli.js",
+        "line": 9,
+        "snippet": "opts.redact = argv.includes('--redact');"
+      },
+      "docLocation": {
+        "path": "README.md",
+        "line": 2,
+        "reason": "未找到 `--redact`"
+      },
+      "suggestion": "在 README.md:2（小节 # prtool）增加 `--redact` 的可复制示例"
+    },
+    {
+      "id": "DOC-003",
+      "rule": "README_EXAMPLES",
+      "severity": "error",
+      "message": "命令/参数 `clean` 在源码中新增，但 README 缺少对应示例",
+      "codeLocation": {
+        "path": "src/cli.js",
+        "line": 11,
+        "snippet": "run('prtool clean');"
+      },
+      "docLocation": {
+        "path": "README.md",
+        "line": 2,
+        "reason": "未找到 `clean`"
+      },
+      "suggestion": "在 README.md:2（小节 # prtool）增加 `clean` 的可复制示例"
+    },
+    {
+      "id": "DOC-004",
+      "rule": "CHANGELOG",
+      "severity": "error",
+      "message": "CHANGELOG 未记录 PR #132 的源码变更",
+      "codeLocation": {
+        "path": "src/api/client.js",
+        "line": 3,
+        "snippet": ""
+      },
+      "docLocation": {
+        "path": "CHANGELOG.md",
+        "line": 4,
+        "reason": "CHANGELOG.md 未包含在 changedFiles 中"
+      },
+      "suggestion": "在 CHANGELOG.md:4 添加 `- Add redact flag (#132)`"
+    }
+  ],
+  "comment": "<!-- pr-doc-guard v1.0 | generated from local JSON fixture; no GitHub API calls -->\n## 📚 PR 文档完整性检查\n\n结论：**未通过 ❌** · 4 项待处理（4 error / 0 warning）· 规则 0/3 通过\n\n| 规则 | 结果 | error | warning |\n| --- | --- | --- | --- |\n| 新增/修改的公开 API 必须在 API 文档中被提及，且文档随 PR 更新 | ❌ | 1 | 0 |\n| 新增/修改的命令与参数必须出现在 README 示例中，且 README 随 PR 更新 | ❌ | 2 | 0 |\n| 源码变更必须在 CHANGELOG 中记录本次 PR | ❌ | 1 | 0 |\n\n### 待补充项（按定位顺序）\n\n1. **[error / API_DOCS]** 公开 API `redact` 于 src/api/client.js:4 新增/修改，但 API 文档证据不足\n   - 变更位置：`src/api/client.js:4` — `export function redact(payload) {`\n   - 文档位置：`docs/api.md:2`（未找到符号 redact）\n   - 建议：在 docs/api.md:2（小节 # API）补充 `redact` 的签名、参数、返回值与调用示例\n2. **[error / README_EXAMPLES]** 命令/参数 `--redact` 在源码中新增，但 README 缺少对应示例\n   - 变更位置：`src/cli.js:9` — `opts.redact = argv.includes('--redact');`\n   - 文档位置：`README.md:2`（未找到 `--redact`）\n   - 建议：在 README.md:2（小节 # prtool）增加 `--redact` 的可复制示例\n3. **[error / README_EXAMPLES]** 命令/参数 `clean` 在源码中新增，但 README 缺少对应示例\n   - 变更位置：`src/cli.js:11` — `run('prtool clean');`\n   - 文档位置：`README.md:2`（未找到 `clean`）\n   - 建议：在 README.md:2（小节 # prtool）增加 `clean` 的可复制示例\n4. **[error / CHANGELOG]** CHANGELOG 未记录 PR #132 的源码变更\n   - 变更位置：`src/api/client.js:3`\n   - 文档位置：`CHANGELOG.md:4`（CHANGELOG.md 未包含在 changedFiles 中）\n   - 建议：在 CHANGELOG.md:4 添加 `- Add redact flag (#132)`\n\n### 可直接复制的修复清单\n\n- [ ] 在 docs/api.md:2（小节 # API）补充 `redact` 的签名、参数、返回值与调用示例\n- [ ] 在 README.md:2（小节 # prtool）增加 `--redact` 的可复制示例\n- [ ] 在 README.md:2（小节 # prtool）增加 `clean` 的可复制示例\n- [ ] 在 CHANGELOG.md:4 添加 `- Add redact flag (#132)`\n\n<details><summary>机器可读摘要</summary>\n\n```json\n{\n  \"pr\": {\n    \"number\": 132,\n    \"title\": \"Add redact flag\",\n    \"base\": \"main\",\n    \"head\": \"feat/redact\"\n  },\n  \"status\": \"fail\",\n  \"summary\": {\n    \"errors\": 4,\n    \"warnings\": 0,\n    \"total\": 4,\n    \"rulesRun\": 3\n  }\n}\n```\n\n</details>\n"
+}

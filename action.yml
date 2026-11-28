@@ -1,0 +1,36 @@
+name: 'PR Doc Guard'
+description: 'Check PR documentation completeness (API docs, README examples, CHANGELOG) and generate a paste-ready Markdown comment'
+author: 'PR Doc Guard contributors (local prototype; owner placeholder)'
+inputs:
+  fixture:
+    description: 'Path to a local JSON fixture describing the PR (changed files with unified-diff patches + current doc contents). Can be produced by scripts/fixture-from-api-shape.js from fake API-shaped data; no network calls in this prototype.'
+    required: true
+  json-output:
+    description: 'Optional path for the structured JSON result; includes status pass|warn|fail, checks and findings with error/warning severity'
+    required: false
+    default: ''
+  comment-output:
+    description: 'Optional path for the generated Markdown PR comment (paste-ready; this action never posts comments itself)'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Exit policy: error (default, only error findings fail) | warning (error or warning findings fail) | any (any finding fails, incl. future severities) | never (report only, never fail)'
+    required: false
+    default: 'error'
+outputs:
+  status:
+    description: 'Overall result: pass (no findings), warn (warnings only), or fail (at least one error)'
+  findings:
+    description: 'Total number of findings (errors + warnings)'
+  errors:
+    description: 'Number of error-severity findings'
+  warnings:
+    description: 'Number of warning-severity findings'
+  comment-path:
+    description: 'Absolute path of the generated Markdown comment, when comment-output is set'
+runs:
+  using: node20
+  main: index.js
+branding:
+  icon: book-open
+  color: blue

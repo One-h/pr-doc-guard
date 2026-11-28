@@ -1,0 +1,186 @@
+=== pr-doc-guard local tests (no network, no gh, no git) ===
+
+$ node index.js --input fixtures/pass.json --json-out out/pass.result.json --comment-out out/pass.comment.md --json
+exit code: 0
+  ok  pass fixture exits 0
+status: pass | findings: 0 | checks: API_DOCS=pass README_EXAMPLES=pass CHANGELOG=pass
+  ok  pass fixture status is pass
+  ok  pass fixture has zero findings
+  ok  all three rules pass
+  ok  pass comment says 通过 ✅
+  ok  pass output files written
+
+$ node index.js --input fixtures/fail.json --json-out out/fail.result.json --comment-out out/fail.comment.md --json
+exit code: 1
+  ok  fail fixture exits 1 with default --fail-on error
+status: fail | findings: 4 (4 error / 0 warning) | checks: API_DOCS=fail README_EXAMPLES=fail CHANGELOG=fail
+  ok  fail fixture status is fail
+  ok  fail fixture has four errors and no warnings
+  ok  all three rules report missing documentation
+  ok  all three rules produced findings
+  ok  all fail-fixture findings are errors
+  DOC-001 [error/API_DOCS] src/api/client.js:4 -> docs/api.md:2
+  ok  DOC-001 has id and message
+  ok  DOC-001 localizes changed file and line
+  ok  DOC-001 localizes documentation file and line
+  ok  DOC-001 has a suggestion
+  DOC-002 [error/README_EXAMPLES] src/cli.js:9 -> README.md:2
+  ok  DOC-002 has id and message
+  ok  DOC-002 localizes changed file and line
+  ok  DOC-002 localizes documentation file and line
+  ok  DOC-002 has a suggestion
+  DOC-003 [error/README_EXAMPLES] src/cli.js:11 -> README.md:2
+  ok  DOC-003 has id and message
+  ok  DOC-003 localizes changed file and line
+  ok  DOC-003 localizes documentation file and line
+  ok  DOC-003 has a suggestion
+  DOC-004 [error/CHANGELOG] src/api/client.js:3 -> CHANGELOG.md:4
+  ok  DOC-004 has id and message
+  ok  DOC-004 localizes changed file and line
+  ok  DOC-004 localizes documentation file and line
+  ok  DOC-004 has a suggestion
+
+--- generated comment (first 12 lines) ---
+<!-- pr-doc-guard v1.0 | generated from local JSON fixture; no GitHub API calls -->
+## 📚 PR 文档完整性检查
+
+结论：**未通过 ❌** · 4 项待处理（4 error / 0 warning）· 规则 0/3 通过
+
+| 规则 | 结果 | error | warning |
+| --- | --- | --- | --- |
+| 新增/修改的公开 API 必须在 API 文档中被提及，且文档随 PR 更新 | ❌ | 1 | 0 |
+| 新增/修改的命令与参数必须出现在 README 示例中，且 README 随 PR 更新 | ❌ | 2 | 0 |
+| 源码变更必须在 CHANGELOG 中记录本次 PR | ❌ | 1 | 0 |
+
+### 待补充项（按定位顺序）
+  ok  fail comment says 未通过 ❌
+  ok  comment contains file:line locations
+  ok  comment names the missing CLI tokens
+  ok  comment contains an actionable checklist
+  ok  checklist item count matches findings
+  ok  comment table has severity columns
+
+$ node index.js --input fixtures/warning.json --json-out out/warning.result.json --comment-out out/warning.comment.md --json
+exit code: 0
+  ok  warning-only fixture exits 0 with default --fail-on error
+status: warn | findings: 2 (0 error / 2 warning) | checks: API_DOCS=warn README_EXAMPLES=warn CHANGELOG=pass
+  DOC-001 [warning/API_DOCS] src/api/client.js:16 -> docs/api.md:3
+  DOC-002 [warning/README_EXAMPLES] src/cli.js:21 -> README.md:8
+  ok  warning-only fixture status is warn
+  ok  warning fixture emits exactly two warnings
+  ok  warning fixture has only warning findings
+  ok  warning fixture covers API_DOCS and README_EXAMPLES
+  ok  warning message explains already-documented-but-not-updated
+  ok  warning findings suggest a review, not a missing doc
+  ok  warning fixture check statuses are warn,warn,pass
+  ok  warning comment says 有提醒 ⚠️
+  ok  warning comment marks severity
+  ok  warning output file written
+
+$ node index.js --input fixtures/mixed.json --json
+exit code: 1
+status: fail | findings: 2 (1 error / 1 warning) | checks: API_DOCS=fail README_EXAMPLES=warn CHANGELOG=pass
+  DOC-001 [error/API_DOCS] src/api/client.js:4
+  DOC-002 [warning/README_EXAMPLES] src/cli.js:9
+  ok  mixed fixture exits 1 with default --fail-on error
+  ok  mixed fixture has one error and one warning
+  ok  mixed fixture check statuses are fail,warn,pass
+  ok  mixed error comes from API_DOCS
+  ok  mixed warning comes from README_EXAMPLES
+
+$ for fixture in pass fail warning mixed; do for mode in error warning any never; do node index.js --input fixtures/$fixture.json --fail-on $mode --quiet; done; done
+  ok  pass + --fail-on error exits 0
+  ok  pass + --fail-on error --quiet is silent
+  ok  pass + --fail-on warning exits 0
+  ok  pass + --fail-on warning --quiet is silent
+  ok  pass + --fail-on any exits 0
+  ok  pass + --fail-on any --quiet is silent
+  ok  pass + --fail-on never exits 0
+  ok  pass + --fail-on never --quiet is silent
+  pass: error=0 warning=0 any=0 never=0
+  ok  fail + --fail-on error exits 1
+  ok  fail + --fail-on error --quiet is silent
+  ok  fail + --fail-on warning exits 1
+  ok  fail + --fail-on warning --quiet is silent
+  ok  fail + --fail-on any exits 1
+  ok  fail + --fail-on any --quiet is silent
+  ok  fail + --fail-on never exits 0
+  ok  fail + --fail-on never --quiet is silent
+  fail: error=1 warning=1 any=1 never=0
+  ok  warning + --fail-on error exits 0
+  ok  warning + --fail-on error --quiet is silent
+  ok  warning + --fail-on warning exits 1
+  ok  warning + --fail-on warning --quiet is silent
+  ok  warning + --fail-on any exits 1
+  ok  warning + --fail-on any --quiet is silent
+  ok  warning + --fail-on never exits 0
+  ok  warning + --fail-on never --quiet is silent
+  warning: error=0 warning=1 any=1 never=0
+  ok  mixed + --fail-on error exits 1
+  ok  mixed + --fail-on error --quiet is silent
+  ok  mixed + --fail-on warning exits 1
+  ok  mixed + --fail-on warning --quiet is silent
+  ok  mixed + --fail-on any exits 1
+  ok  mixed + --fail-on any --quiet is silent
+  ok  mixed + --fail-on never exits 0
+  ok  mixed + --fail-on never --quiet is silent
+  mixed: error=1 warning=1 any=1 never=0
+  ok  error and warning modes genuinely differ on warning-only fixture
+
+$ GITHUB_OUTPUT=out/github-output.txt node index.js --input fixtures/warning.json --quiet
+exit code: 0
+status=warn
+findings=2
+errors=0
+warnings=2
+comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+status=warn
+findings=2
+errors=0
+warnings=2
+comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+  ok  warning fixture with GITHUB_OUTPUT exits 0 under default policy
+  ok  GITHUB_OUTPUT exposes warn status and severity counts
+  ok  GITHUB_OUTPUT exposes comment path
+
+$ node index.js --input /nonexistent/fixture.json
+exit code: 2 | stderr: [pr-doc-guard] ENOENT: no such file or directory, open '/nonexistent/fixture.json'
+  ok  missing fixture exits 2
+  ok  missing fixture reports ENOENT
+
+$ node index.js --input fixtures/pass.json --fail-on bogus
+exit code: 2 | stderr: [pr-doc-guard] invalid --fail-on "bogus" (expected error|warning|any|never)
+  ok  invalid --fail-on exits 2
+  ok  invalid --fail-on lists all four modes
+
+$ node scripts/fixture-from-api-shape.js --input fixtures/api-shape.json --output out/from-api.fixture.json
+  ok  toFixture does not mutate its input
+  ok  toFixture is deterministic and returns equal results
+exit code: 0
+  ok  adapter CLI exits 0
+  ok  adapter CLI output equals pure library result
+fixture: schemaVersion=1 files=src/api/client.js,src/cli.js,assets/logo.txt docs=README.md,CHANGELOG.md,docs/api.md
+  ok  converted fixture has schemaVersion 1
+  ok  filename/status mapped to path/status
+  ok  null patch normalized to empty string
+  ok  doc paths normalized
+  ok  string and {content} doc values both normalized
+
+$ node index.js --input out/from-api.fixture.json --json-out out/from-api.result.json --comment-out out/from-api.comment.md --json
+exit code: 1
+status: fail | findings: 4 (4 error / 0 warning) | checks: API_DOCS=fail README_EXAMPLES=fail CHANGELOG=fail
+  DOC-001 [error/API_DOCS] src/api/client.js:4 -> docs/api.md:2
+  DOC-002 [error/README_EXAMPLES] src/cli.js:9 -> README.md:2
+  DOC-003 [error/README_EXAMPLES] src/cli.js:11 -> README.md:2
+  DOC-004 [error/CHANGELOG] src/api/client.js:3 -> CHANGELOG.md:4
+  ok  converted fake-API fixture exits 1 under default policy
+  ok  converted fixture keeps four errors
+  ok  all three original rules still output findings on converted data
+  ok  all three rules fail on converted fake-API data
+  ok  converted-fixture outputs written
+
+$ node scripts/fixture-from-api-shape.js --input fixtures/api-shape.json --json
+exit code: 0
+  ok  adapter --json prints a consumable fixture
+
+TESTS OK: 105 assertions passed

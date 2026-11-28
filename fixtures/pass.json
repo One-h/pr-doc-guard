@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pr": {
+    "number": 128,
+    "title": "Add export command and --format flag",
+    "author": "dev@example.test",
+    "base": "main",
+    "head": "feat/export"
+  },
+  "docs": {
+    "README.md": {
+      "content": "# prtool\n\nA tiny CLI for snapshots.\n\n## Install\n\n```sh\nnpm i -g prtool\n```\n\n## Usage\n\n```sh\nnpx prtool list\nnpx prtool export --format json\n```\n\n`--format` controls output.\n"
+    },
+    "CHANGELOG.md": {
+      "content": "# Changelog\n\n## [1.4.0] - 2026-11-28\n- Add `list` command\n\n## [Unreleased]\n- Add `export` command and `--format` flag (#128)\n"
+    },
+    "docs/api.md": {
+      "content": "# API\n\n## `list`\n\nLists snapshots.\n\n## `exportSnapshot`\n\nExports a snapshot to a file.\n"
+    }
+  },
+  "changedFiles": [
+    {
+      "path": "src/api/client.js",
+      "status": "modified",
+      "patch": "@@ -12,4 +12,9 @@ export class Client {\n   async list() {\n     return this.request('/snapshots');\n   }\n+\n+export async function exportSnapshot(client, options) {\n+  return client.request('/snapshots/export', options);\n+}\n"
+    },
+    {
+      "path": "src/cli.js",
+      "status": "modified",
+      "patch": "@@ -30,4 +30,8 @@ function parse(argv) {\n   const opts = {};\n   opts.verbose = argv.includes('--verbose');\n+  opts.format = argv.includes('--format') ? 'json' : 'text';\n+  if (opts.format === 'json') {\n+    run('prtool export');\n+  }\n"
+    },
+    {
+      "path": "docs/api.md",
+      "status": "modified",
+      "patch": "@@ -5,3 +5,7 @@ Lists snapshots.\n \n+## `exportSnapshot`\n+\n+Exports a snapshot to a file.\n+\n"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "patch": "@@ -12,3 +12,7 @@ ## Usage\n ```sh\n npx prtool list\n+npx prtool export --format json\n ```\n+\n+`--format` controls output.\n"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "status": "modified",
+      "patch": "@@ -5,3 +5,6 @@ ## [1.4.0] - 2026-11-28\n - Add `list` command\n \n+## [Unreleased]\n+- Add `export` command and `--format` flag (#128)\n+\n"
+    }
+  ]
+}

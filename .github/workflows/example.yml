@@ -1,0 +1,51 @@
+# 示例工作流 —— 本次仅作演示，未推送、未发布
+
+> 这是**示例文件**。`<owner>/pr-doc-guard@v1` 是占位引用，本仓库/Action 尚未创建、未打 tag、未上架 Marketplace。
+> 本次打磨阶段没有运行 `gh`、没有 `git push`、没有联网、没有创建账号或付费服务。
+
+```yaml
+name: PR Doc Guard (example)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+# 最小权限：只读取仓库内容；本示例不写评论、不请求其他权限。
+permissions:
+  contents: read
+
+jobs:
+  doc-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 当前阶段只有本地假数据适配层；接真实 API 时替换此步骤。
+      - name: Build fixture from local fake API shape
+        run: |
+          node scripts/fixture-from-api-shape.js \
+            --input fixtures/api-shape.json \
+            --output out/pr-fixture.json
+
+      - name: Check PR documentation completeness
+        id: doc-guard
+        uses: '<owner>/pr-doc-guard@v1' # 占位：发布后替换为真实 owner/tag
+        with:
+          fixture: ./out/pr-fixture.json
+          json-output: ./out/result.json
+          comment-output: ./out/comment.md
+          fail-on: error # error | warning | any | never
+
+      - name: Upload report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-doc-guard-report
+          path: |
+            out/result.json
+            out/comment.md
+          if-no-files-found: ignore
+```
+
+发布前需要由仓库所有者完成：创建仓库、推送文件、打 `v1` tag、替换占位 owner，并验证所需权限。
+输出变量来自 `action.yml`：`status`（pass/warn/fail）、`findings`、`errors`、`warnings`、`comment-path`。

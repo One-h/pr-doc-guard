@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "pr": {
+    "number": 131,
+    "title": "Add exportAudit and --verbose",
+    "author": "dev@example.test",
+    "base": "main",
+    "head": "feat/audit",
+    "note": "Mixed case: one missing API doc (error) and one present-but-not-updated README token (warning)."
+  },
+  "docs": {
+    "README.md": {
+      "content": "# prtool\n\n## Usage\n\n```sh\nnpx prtool list --verbose\n```\n"
+    },
+    "CHANGELOG.md": {
+      "content": "# Changelog\n\n## [Unreleased]\n- Add --verbose flag (#131)\n"
+    },
+    "docs/api.md": {
+      "content": "# API\n\n## `list`\n\nLists snapshots.\n"
+    }
+  },
+  "changedFiles": [
+    {
+      "path": "src/api/client.js",
+      "status": "modified",
+      "patch": "@@ -1,4 +1,8 @@ const API = {};\n \n // internal helpers\n+\n+export function exportAudit(client) {\n+  return client.audit();\n+}\n"
+    },
+    {
+      "path": "src/cli.js",
+      "status": "modified",
+      "patch": "@@ -8,4 +8,7 @@ function parse(argv) {\n   const opts = {};\n+  opts.verbose = argv.includes('--verbose');\n+  if (opts.verbose) {\n+    return opts;\n+  }\n"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "status": "modified",
+      "patch": "@@ -1,3 +1,5 @@ # Changelog\n \n+## [Unreleased]\n+- Add --verbose flag (#131)\n"
+    }
+  ]
+}

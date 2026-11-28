@@ -1,0 +1,69 @@
+$ node --version
+v26.13.0
+exit=0
+
+$ node --check index.js && node --check scripts/fixture-from-api-shape.js && node --check tests/run-tests.js
+exit=0
+
+$ node index.js --input fixtures/pass.json --json-out out/pass.result.json --comment-out out/pass.comment.md
+[pr-doc-guard] PASS 0 finding(s) (0 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/pass.json
+exit=0
+
+$ node index.js --input fixtures/fail.json --json-out out/fail.result.json --comment-out out/fail.comment.md
+[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/fail.json
+exit=1
+
+$ node index.js --input fixtures/warning.json --json-out out/warning.result.json --comment-out out/warning.comment.md
+[pr-doc-guard] WARN 2 finding(s) (0 error / 2 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/warning.json
+exit=0
+
+$ node index.js --input fixtures/mixed.json --json-out out/mixed.result.json --comment-out out/mixed.comment.md
+[pr-doc-guard] FAIL 2 finding(s) (1 error / 1 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/mixed.json
+exit=1
+
+$ node index.js --input fixtures/warning.json --fail-on error --quiet
+exit=0
+
+$ node index.js --input fixtures/warning.json --fail-on warning --quiet
+exit=1
+
+$ node index.js --input fixtures/warning.json --fail-on any --quiet
+exit=1
+
+$ node index.js --input fixtures/warning.json --fail-on never --quiet
+exit=0
+
+$ node scripts/fixture-from-api-shape.js --input fixtures/api-shape.json --output out/from-api.fixture.json
+exit=0
+
+$ node index.js --input out/from-api.fixture.json
+[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/from-api.fixture.json
+exit=1
+
+$ node tests/run-tests.js (tail)
+$ node index.js --input fixtures/pass.json --json-out out/pass.result.json --comment-out out/pass.comment.md --json
+exit code: 0
+status: pass | findings: 0 | checks: API_DOCS=pass README_EXAMPLES=pass CHANGELOG=pass
+$ node index.js --input fixtures/fail.json --json-out out/fail.result.json --comment-out out/fail.comment.md --json
+exit code: 1
+status: fail | findings: 4 (4 error / 0 warning) | checks: API_DOCS=fail README_EXAMPLES=fail CHANGELOG=fail
+$ node index.js --input fixtures/warning.json --json-out out/warning.result.json --comment-out out/warning.comment.md --json
+exit code: 0
+status: warn | findings: 2 (0 error / 2 warning) | checks: API_DOCS=warn README_EXAMPLES=warn CHANGELOG=pass
+$ node index.js --input fixtures/mixed.json --json
+exit code: 1
+status: fail | findings: 2 (1 error / 1 warning) | checks: API_DOCS=fail README_EXAMPLES=warn CHANGELOG=pass
+  pass: error=0 warning=0 any=0 never=0
+  fail: error=1 warning=1 any=1 never=0
+  warning: error=0 warning=1 any=1 never=0
+  mixed: error=1 warning=1 any=1 never=0
+exit code: 0
+exit code: 2 | stderr: [pr-doc-guard] ENOENT: no such file or directory, open '/nonexistent/fixture.json'
+$ node index.js --input fixtures/pass.json --fail-on bogus
+exit code: 2 | stderr: [pr-doc-guard] invalid --fail-on "bogus" (expected error|warning|any|never)
+exit code: 0
+exit code: 1
+status: fail | findings: 4 (4 error / 0 warning) | checks: API_DOCS=fail README_EXAMPLES=fail CHANGELOG=fail
+exit code: 0
+TESTS OK: 105 assertions passed
+exit=0

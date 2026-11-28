@@ -1,0 +1,41 @@
+{
+  "_comment": "FAKE GitHub API-shaped response for local testing only. No network call was made to produce this file.",
+  "pr": {
+    "number": 132,
+    "title": "Add redact flag",
+    "author": "dev@example.test",
+    "base": "main",
+    "head": "feat/redact"
+  },
+  "changedFiles": [
+    {
+      "filename": "src/api/client.js",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "patch": "@@ -1,4 +1,8 @@ const API = {};\n \n // internal helpers\n+\n+export function redact(payload) {\n+  return payload.filter((p) => !p.secret);\n+}\n"
+    },
+    {
+      "filename": "src/cli.js",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "patch": "@@ -8,4 +8,8 @@ function parse(argv) {\n   const opts = {};\n+  opts.redact = argv.includes('--redact');\n+  if (opts.redact) {\n+    run('prtool clean');\n+  }\n"
+    },
+    {
+      "filename": "assets/logo.txt",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "patch": null
+    }
+  ],
+  "docContents": {
+    "./README.md": "# prtool\n\nA tiny CLI for snapshots.\n\n## Usage\n\n```sh\nnpx prtool list\n```\n",
+    "CHANGELOG.md": { "content": "# Changelog\n\n## [1.3.0] - 2026-11-20\n- Add `list` command\n" },
+    "docs/api.md": "# API\n\n## `list`\n\nLists snapshots.\n"
+  }
+}

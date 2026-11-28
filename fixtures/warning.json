@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "pr": {
+    "number": 130,
+    "title": "Reuse exportSnapshot and --format",
+    "author": "dev@example.test",
+    "base": "main",
+    "head": "docs/review-only",
+    "note": "Documentation already mentions both symbols, but this PR does not touch the docs."
+  },
+  "docs": {
+    "README.md": {
+      "content": "# prtool\n\nA tiny CLI for snapshots.\n\n## Usage\n\n```sh\nnpx prtool export --format json\n```\n"
+    },
+    "CHANGELOG.md": {
+      "content": "# Changelog\n\n## [1.4.0] - 2026-11-28\n- Add `list` command\n\n## [Unreleased]\n- Polish exportSnapshot docs (#130)\n"
+    },
+    "docs/api.md": {
+      "content": "# API\n\n## `exportSnapshot`\n\nExports a snapshot to a file and returns its path.\n"
+    }
+  },
+  "changedFiles": [
+    {
+      "path": "src/api/client.js",
+      "status": "modified",
+      "patch": "@@ -12,4 +12,8 @@ export class Client {\n   async list() {\n     return this.request('/snapshots');\n   }\n+\n+export async function exportSnapshot(client, options) {\n+  return client.request('/snapshots/export', options);\n+}\n"
+    },
+    {
+      "path": "src/cli.js",
+      "status": "modified",
+      "patch": "@@ -20,4 +20,7 @@ function parse(argv) {\n   const opts = {};\n+  opts.format = argv.includes('--format') ? 'json' : 'text';\n+  return opts;\n+}\n"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "status": "modified",
+      "patch": "@@ -5,3 +5,5 @@ - Add list command\n \n+## [Unreleased]\n+- Polish exportSnapshot docs (#130)\n"
+    }
+  ]
+}
