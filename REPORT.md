@@ -1,6 +1,6 @@
 # 本地验证报告 — PR Doc Guard（打磨版）
 
-日期：2026-11-28。工作目录：`/Users/ha-mini/.orca/bots/forge/pr-doc-guard`。
+日期：2026-11-28。工作目录：`./pr-doc-guard`。
 全程只使用本地 `node` 与本地文件；**未联网、未运行 `gh` / `git push` / `git remote`、未安装依赖、未创建账号或仓库、未付费**。所有输出为实际运行所得，完整日志见 [`out/verification-log.txt`](./out/verification-log.txt)，完整测试输出见 [`out/test-output.txt`](./out/test-output.txt)。
 
 ## 1. 语法检查
@@ -19,19 +19,19 @@ exit=0
 
 ```
 $ node index.js --input fixtures/pass.json --json-out out/pass.result.json --comment-out out/pass.comment.md
-[pr-doc-guard] PASS 0 finding(s) (0 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/pass.json
+[pr-doc-guard] PASS 0 finding(s) (0 error / 0 warning) from ./pr-doc-guard/fixtures/pass.json
 exit=0
 
 $ node index.js --input fixtures/fail.json --json-out out/fail.result.json --comment-out out/fail.comment.md
-[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/fail.json
+[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from ./pr-doc-guard/fixtures/fail.json
 exit=1
 
 $ node index.js --input fixtures/warning.json --json-out out/warning.result.json --comment-out out/warning.comment.md
-[pr-doc-guard] WARN 2 finding(s) (0 error / 2 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/warning.json
+[pr-doc-guard] WARN 2 finding(s) (0 error / 2 warning) from ./pr-doc-guard/fixtures/warning.json
 exit=0
 
 $ node index.js --input fixtures/mixed.json --json-out out/mixed.result.json --comment-out out/mixed.comment.md
-[pr-doc-guard] FAIL 2 finding(s) (1 error / 1 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/mixed.json
+[pr-doc-guard] FAIL 2 finding(s) (1 error / 1 warning) from ./pr-doc-guard/fixtures/mixed.json
 exit=1
 ```
 
@@ -83,7 +83,7 @@ $ node scripts/fixture-from-api-shape.js --input fixtures/api-shape.json --outpu
 exit=0
 
 $ node index.js --input out/from-api.fixture.json
-[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/from-api.fixture.json
+[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from ./pr-doc-guard/out/from-api.fixture.json
 exit=1
 ```
 
@@ -119,38 +119,38 @@ exit=0
 
 覆盖内容：通过/失败/warning/混合 fixture；warning 文案与建议；逐规则 `checks[].status`；`4 × 4` fail-on × fixture 退出码矩阵与静默；`GITHUB_OUTPUT` 的 `status/findings/errors/warnings/comment-path`；坏输入与非法参数；假 API 适配层的纯度、确定性、CLI 与产物消费。
 
-## 6. 交付文件绝对路径
+## 6. 交付文件路径
 
 新增：
 
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/LICENSE`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/CONTRIBUTING.md`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/QUALITY-REVIEW.md`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/.github/workflows/example.yml`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/scripts/fixture-from-api-shape.js`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/api-shape.json`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/warning.json`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/mixed.json`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.result.json`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.comment.md`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/mixed.result.json`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/mixed.comment.md`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/from-api.fixture.json`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/from-api.result.json`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/from-api.comment.md`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/github-output.txt`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/test-output.txt`
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/verification-log.txt`
+- `./pr-doc-guard/LICENSE`
+- `./pr-doc-guard/CONTRIBUTING.md`
+- `./pr-doc-guard/QUALITY-REVIEW.md`
+- `./pr-doc-guard/.github/workflows/example.yml`
+- `./pr-doc-guard/scripts/fixture-from-api-shape.js`
+- `./pr-doc-guard/fixtures/api-shape.json`
+- `./pr-doc-guard/fixtures/warning.json`
+- `./pr-doc-guard/fixtures/mixed.json`
+- `./pr-doc-guard/out/warning.result.json`
+- `./pr-doc-guard/out/warning.comment.md`
+- `./pr-doc-guard/out/mixed.result.json`
+- `./pr-doc-guard/out/mixed.comment.md`
+- `./pr-doc-guard/out/from-api.fixture.json`
+- `./pr-doc-guard/out/from-api.result.json`
+- `./pr-doc-guard/out/from-api.comment.md`
+- `./pr-doc-guard/out/warning.action.comment.md`
+- `./pr-doc-guard/out/github-output.txt`
+- `./pr-doc-guard/out/test-output.txt`
+- `./pr-doc-guard/out/verification-log.txt`
 
 修改：
 
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/index.js`（warning severity、`any` 模式、`pass/warn/fail` 状态、评论表格）
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/action.yml`（输入/输出语义更新）
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/README.md`（用法、阈值、适配层、限制）
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/tests/run-tests.js`（105 条断言）
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/REPORT.md`（本文件）
-- `/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/pass.result.json`、`out/pass.comment.md`、`out/fail.result.json`、`out/fail.comment.md`（重新生成，格式含 severity 列）
+- `./pr-doc-guard/index.js`（warning severity、`any` 模式、`pass/warn/fail` 状态、评论表格）
+- `./pr-doc-guard/action.yml`（输入/输出语义更新）
+- `./pr-doc-guard/README.md`（用法、阈值、适配层、限制）
+- `./pr-doc-guard/tests/run-tests.js`（105 条断言）
+- `./pr-doc-guard/REPORT.md`（本文件）
+- `./pr-doc-guard/out/pass.result.json`、`out/pass.comment.md`、`out/fail.result.json`、`out/fail.comment.md`（重新生成，格式含 severity 列）
 
 未改动：`SOUL.md`、`AGENTS.md`、`CLAUDE.md`、`COMMERCIALIZATION.md`（商业化设想仍为假设）。
 

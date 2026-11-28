@@ -6,19 +6,19 @@ $ node --check index.js && node --check scripts/fixture-from-api-shape.js && nod
 exit=0
 
 $ node index.js --input fixtures/pass.json --json-out out/pass.result.json --comment-out out/pass.comment.md
-[pr-doc-guard] PASS 0 finding(s) (0 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/pass.json
+[pr-doc-guard] PASS 0 finding(s) (0 error / 0 warning) from ./pr-doc-guard/fixtures/pass.json
 exit=0
 
 $ node index.js --input fixtures/fail.json --json-out out/fail.result.json --comment-out out/fail.comment.md
-[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/fail.json
+[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from ./pr-doc-guard/fixtures/fail.json
 exit=1
 
 $ node index.js --input fixtures/warning.json --json-out out/warning.result.json --comment-out out/warning.comment.md
-[pr-doc-guard] WARN 2 finding(s) (0 error / 2 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/warning.json
+[pr-doc-guard] WARN 2 finding(s) (0 error / 2 warning) from ./pr-doc-guard/fixtures/warning.json
 exit=0
 
 $ node index.js --input fixtures/mixed.json --json-out out/mixed.result.json --comment-out out/mixed.comment.md
-[pr-doc-guard] FAIL 2 finding(s) (1 error / 1 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/mixed.json
+[pr-doc-guard] FAIL 2 finding(s) (1 error / 1 warning) from ./pr-doc-guard/fixtures/mixed.json
 exit=1
 
 $ node index.js --input fixtures/warning.json --fail-on error --quiet
@@ -37,7 +37,7 @@ $ node scripts/fixture-from-api-shape.js --input fixtures/api-shape.json --outpu
 exit=0
 
 $ node index.js --input out/from-api.fixture.json
-[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/from-api.fixture.json
+[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from ./pr-doc-guard/out/from-api.fixture.json
 exit=1
 
 $ node tests/run-tests.js (tail)

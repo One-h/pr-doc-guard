@@ -15,12 +15,12 @@ no match (ok)
 $ node --check index.js scripts/fixture-from-api-shape.js tests/run-tests.js
 
 $ wc -l .github/workflows/pr-doc-guard.yml docs/PERMISSIONS.md
-     100 /Users/ha-mini/.orca/bots/forge/pr-doc-guard/.github/workflows/pr-doc-guard.yml
-      51 /Users/ha-mini/.orca/bots/forge/pr-doc-guard/docs/PERMISSIONS.md
+     100 ./pr-doc-guard/.github/workflows/pr-doc-guard.yml
+      51 ./pr-doc-guard/docs/PERMISSIONS.md
      151 total
 $ shasum .github/workflows/pr-doc-guard.yml docs/PERMISSIONS.md
-19b239a689572d16386b411179196f03399360e4  /Users/ha-mini/.orca/bots/forge/pr-doc-guard/.github/workflows/pr-doc-guard.yml
-a83fc64ca82f63a59015350719b453a1a5fb300c  /Users/ha-mini/.orca/bots/forge/pr-doc-guard/docs/PERMISSIONS.md
+19b239a689572d16386b411179196f03399360e4  ./pr-doc-guard/.github/workflows/pr-doc-guard.yml
+a83fc64ca82f63a59015350719b453a1a5fb300c  ./pr-doc-guard/docs/PERMISSIONS.md
 
 $ node tests/run-tests.js
 === pr-doc-guard local tests (no network, no gh, no git) ===
@@ -158,37 +158,37 @@ status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
 status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
 status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
 status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
 status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
 status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
 status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
   ok  warning fixture with GITHUB_OUTPUT exits 0 under default policy
   ok  GITHUB_OUTPUT exposes warn status and severity counts
   ok  GITHUB_OUTPUT exposes comment path

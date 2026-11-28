@@ -38,23 +38,23 @@ warning 的设计意图：**已有文档的 token 存在但未随 PR 更新**，
 
 ## 本地运行（真实输出）
 
-需要 Node.js 18+（本地验证用 v26.13.0）。无需 `npm install`，无 `package.json` 依赖。工作目录：`/Users/ha-mini/.orca/bots/forge/pr-doc-guard`。
+需要 Node.js 18+（本地验证用 v26.13.0）。无需 `npm install`，无 `package.json` 依赖。工作目录：`./pr-doc-guard`。
 
 ```sh
 $ node index.js --input fixtures/pass.json --json-out out/pass.result.json --comment-out out/pass.comment.md
-[pr-doc-guard] PASS 0 finding(s) (0 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/pass.json
+[pr-doc-guard] PASS 0 finding(s) (0 error / 0 warning) from ./pr-doc-guard/fixtures/pass.json
 exit=0
 
 $ node index.js --input fixtures/fail.json --json-out out/fail.result.json --comment-out out/fail.comment.md
-[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/fail.json
+[pr-doc-guard] FAIL 4 finding(s) (4 error / 0 warning) from ./pr-doc-guard/fixtures/fail.json
 exit=1
 
 $ node index.js --input fixtures/warning.json --json-out out/warning.result.json --comment-out out/warning.comment.md
-[pr-doc-guard] WARN 2 finding(s) (0 error / 2 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/warning.json
+[pr-doc-guard] WARN 2 finding(s) (0 error / 2 warning) from ./pr-doc-guard/fixtures/warning.json
 exit=0
 
 $ node index.js --input fixtures/mixed.json
-[pr-doc-guard] FAIL 2 finding(s) (1 error / 1 warning) from /Users/ha-mini/.orca/bots/forge/pr-doc-guard/fixtures/mixed.json
+[pr-doc-guard] FAIL 2 finding(s) (1 error / 1 warning) from ./pr-doc-guard/fixtures/mixed.json
 exit=1
 ```
 

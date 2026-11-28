@@ -133,12 +133,12 @@ status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
 status=warn
 findings=2
 errors=0
 warnings=2
-comment-path=/Users/ha-mini/.orca/bots/forge/pr-doc-guard/out/warning.action.comment.md
+comment-path=./pr-doc-guard/out/warning.action.comment.md
   ok  warning fixture with GITHUB_OUTPUT exits 0 under default policy
   ok  GITHUB_OUTPUT exposes warn status and severity counts
   ok  GITHUB_OUTPUT exposes comment path

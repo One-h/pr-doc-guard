@@ -7,7 +7,7 @@
 需要 Node.js 18+；无需 `npm install`（没有 `package.json` 依赖）。
 
 ```sh
-cd /Users/ha-mini/.orca/bots/forge/pr-doc-guard
+cd ./pr-doc-guard
 node index.js --input fixtures/pass.json
 node index.js --input fixtures/warning.json --fail-on warning
 node index.js --input fixtures/fail.json --json-out out/fail.result.json --comment-out out/fail.comment.md
